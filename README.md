@@ -1,73 +1,152 @@
-# React + TypeScript + Vite
+# Hand Betting Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based **Hand Betting Game using Mahjong tiles**, built as part of a technical assessment. The game focuses on dynamic state management, scalable architecture, and a polished user experience.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+##  Features
 
-## React Compiler
+### Landing Page
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* Start a **New Game**
+* View **Top 5 Leaderboard Scores**
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+###  Game Mechanics
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+#### Tile System
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+* **Number Tiles** → Value = Face value
+* **Dragons & Winds** → Base value = 5
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+#### Dynamic Scaling
+
+* Winning hand → Tile value **+1**
+* Losing hand → Tile value **-1**
+* Changes are **tile-specific and persistent**
+
+---
+
+### Deck Management
+
+* Shows:
+
+  * Draw Pile count
+  * Discard Pile count
+* When draw pile is empty:
+
+  * New deck is added
+  * Combined with discard pile
+  * Shuffled into new draw pile
+
+---
+
+###  Game Over Conditions
+
+* Any tile reaches value **0 or 10**
+* Draw pile resets **3 times**
+
+---
+
+### Gameplay
+
+* Bet options:
+
+  * **Bet Higher**
+  * **Bet Lower**
+* Displays:
+
+  * Current hand value
+  * Mahjong tiles (visual UI)
+* Includes:
+
+  * **History view** (previous hands)
+  * **Exit button**
+
+---
+
+### End Game
+
+* Final score screen displayed after game ends
+
+---
+
+## Tech Stack
+
+* React (with TypeScript)
+* Tailwind CSS
+* State Management (Context / Hooks / Reducers)
+* Modular Architecture
+
+---
+
+## Installation & Setup
+
+```bash
+# Clone repo
+git clone https://github.com/azhar-khan3/hand-betting-game.git
+
+# Go to project folder
+cd hand-betting-game
+
+# Install dependencies
+npm install
+
+# Run project
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+##  Project Structure (Example)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+ ├── components/
+ ├── pages/
+ ├── hooks/
+ ├── context/
+ ├── utils/
+ ├── types/
+ └── App.tsx
+```
+
+---
+
+## Scalability Approach
+
+This project is designed to be **feature-ready**:
+
+* Separation of concerns (UI, logic, state)
+* Reusable components
+* Centralized game logic
+* Easy to extend:
+
+  * Add new tile types
+  * Add multiplayer
+  * Add AI betting system
+
+---
+
+## UI & UX Focus
+
+* Clean and modern UI
+* Smooth transitions
+* Interactive gameplay experience
+* Responsive design
+
+---
+
+##  Submission Notes
+
+* Built within the given timeline
+* Focus on scalability and clean code
+* Ready for extension during interview
+
+---
+
+## Author
+
+Azhar Khan
+GitHub: https://github.com/azhar-khan3
